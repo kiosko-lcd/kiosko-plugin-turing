@@ -1,0 +1,794 @@
+{
+  "manifest": 1,
+  "id": "turing",
+  "package": "kiosko-plugin-turing",
+  "name": {
+    "en": "Turing screens",
+    "es": "Pantallas Turing",
+    "de": "Turing-Displays",
+    "zh-Hans": "Turing 屏幕",
+    "zh-Hant": "Turing 螢幕"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "Turing Smart Screen panels and look-alikes as Kiosko screens: the Turing USB panels from 2025 on (2.8″ round to 12.3″, 1cbe), the Turing 3.5″ and UsbMonitor (revision A), the XuanFang 3.5″ (revision B) and WeAct Display FS (3.5″, 0.96″). Not tried on real panels yet.",
+    "es": "Pantallas Turing Smart Screen y parecidas como pantallas de Kiosko: las Turing USB desde 2025 (de 2,8″ redonda a 12,3″, 1cbe), la Turing 3.5″ y UsbMonitor (revisión A), la XuanFang 3.5″ (revisión B) y WeAct Display FS (3,5″, 0,96″). Aún sin probar en pantallas reales.",
+    "de": "Turing-Smart-Screen-Displays und Nachbauten als Kiosko-Bildschirme: die Turing-USB-Displays ab 2025 (2,8″ rund bis 12,3″, 1cbe), das Turing 3.5″ und UsbMonitor (Revision A), das XuanFang 3.5″ (Revision B) und WeAct Display FS (3,5″, 0,96″). Noch nicht an echten Displays erprobt.",
+    "zh-Hans": "将 Turing Smart Screen 及同类屏幕用作 Kiosko 屏幕：2025 年起的 Turing USB 屏幕（2.8″ 圆屏到 12.3″，1cbe）、Turing 3.5″ 和 UsbMonitor（A 版）、XuanFang 3.5″（B 版）以及 WeAct Display FS（3.5″、0.96″）。尚未在真实屏幕上测试。",
+    "zh-Hant": "將 Turing Smart Screen 及同類螢幕用作 Kiosko 螢幕：2025 年起的 Turing USB 螢幕（2.8″ 圓形到 12.3″，1cbe）、Turing 3.5″ 和 UsbMonitor（A 版）、XuanFang 3.5″（B 版）以及 WeAct Display FS（3.5″、0.96″）。尚未在真實螢幕上測試。"
+  },
+  "author": "Loksly",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-turing#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-turing",
+  "icon": "monitor",
+  "sdk": "^0.2.17",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "system"
+  ],
+  "tags": [],
+  "permissions": {
+    "screens": [
+      "turzx",
+      "rev-a",
+      "rev-b",
+      "weact"
+    ],
+    "devices": [
+      "usb",
+      "serial",
+      "native"
+    ]
+  },
+  "riskyOptions": [
+    {
+      "path": "turing/rev-a: port",
+      "risk": [
+        "path"
+      ],
+      "secret": false
+    },
+    {
+      "path": "turing/rev-b: port",
+      "risk": [
+        "path"
+      ],
+      "secret": false
+    },
+    {
+      "path": "turing/weact: port",
+      "risk": [
+        "path"
+      ],
+      "secret": false
+    }
+  ],
+  "requires": [],
+  "capabilities": [
+    "devices"
+  ],
+  "kiosko": "0.2.17",
+  "optional": [],
+  "widgets": [],
+  "sources": [],
+  "interludes": [],
+  "devices": [
+    {
+      "type": "turing/turzx",
+      "name": {
+        "en": "Turing USB panel (2025 on)",
+        "es": "Pantalla Turing USB (desde 2025)",
+        "de": "Turing-USB-Display (ab 2025)",
+        "zh-Hans": "Turing USB 屏幕（2025 年起）",
+        "zh-Hant": "Turing USB 螢幕（2025 年起）"
+      },
+      "description": {
+        "en": "The current Turing (TURZX) panels on USB: 2.8″ round, 4.6″, 5.2″, 8″, 8.8″, 9.2″ and 12.3″ (USB id 1cbe). Whole pictures, up to 1 MB each. Needs access through libusb: a udev rule on Linux, the WinUSB driver on Windows (see the README).",
+        "es": "Las pantallas Turing (TURZX) actuales por USB: 2,8″ redonda, 4,6″, 5,2″, 8″, 8,8″, 9,2″ y 12,3″ (id USB 1cbe). Imágenes enteras, de hasta 1 MB cada una. Necesita acceso por libusb: una regla de udev en Linux, el controlador WinUSB en Windows (mira el README).",
+        "de": "Die aktuellen Turing-Displays (TURZX) über USB: 2,8″ rund, 4,6″, 5,2″, 8″, 8,8″, 9,2″ und 12,3″ (USB-ID 1cbe). Ganze Bilder, je bis zu 1 MB. Braucht Zugriff über libusb: eine udev-Regel unter Linux, den WinUSB-Treiber unter Windows (siehe README).",
+        "zh-Hans": "当前的 Turing（TURZX）USB 屏幕：2.8″ 圆屏、4.6″、5.2″、8″、8.8″、9.2″ 和 12.3″（USB ID 1cbe）。整幅画面，每幅最多 1 MB。需要通过 libusb 访问：Linux 上需要 udev 规则，Windows 上需要 WinUSB 驱动（见 README）。",
+        "zh-Hant": "目前的 Turing（TURZX）USB 螢幕：2.8″ 圓形、4.6″、5.2″、8″、8.8″、9.2″ 和 12.3″（USB ID 1cbe）。整幅畫面，每幅最多 1 MB。需要透過 libusb 存取：Linux 上需要 udev 規則，Windows 上需要 WinUSB 驅動程式（見 README）。"
+      },
+      "icon": "usb",
+      "color": {
+        "kind": "rgb"
+      },
+      "options": {
+        "default": {
+          "model": "auto",
+          "serial": "",
+          "brightness": 80,
+          "format": "png",
+          "keepaliveMs": 20000,
+          "drainMs": 10,
+          "stopPlayback": true
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "model": {
+            "title": "Model",
+            "description": "Which panel. Automatic: the one its USB id says; a model: only a panel of that model.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Model",
+                "es": "Modelo",
+                "de": "Modell",
+                "zh-Hans": "型号",
+                "zh-Hant": "型號"
+              },
+              "help": {
+                "en": "Which panel. Automatic: the one its USB id says; a model: only a panel of that model.",
+                "es": "Qué pantalla. Automático: la que diga su id USB; un modelo: solo una pantalla de ese modelo.",
+                "de": "Welches Display. Automatisch: das, was seine USB-ID sagt; ein Modell: nur ein Display dieses Modells.",
+                "zh-Hans": "哪块屏幕。自动：按其 USB ID 判断；选择型号：只使用该型号的屏幕。",
+                "zh-Hant": "哪塊螢幕。自動：依其 USB ID 判斷；選擇型號：只使用該型號的螢幕。"
+              },
+              "labels": {
+                "8": "8″ (800×1280)",
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hans": "自动",
+                  "zh-Hant": "自動"
+                },
+                "2.8": "2.8″ (480×480)",
+                "4.6": "4.6″ (320×960)",
+                "5.2": "5.2″ (720×1280)",
+                "8.8": "8.8″ (480×1920)",
+                "9.2": "9.2″ (462×1920)",
+                "12.3": "12.3″ (720×1920)"
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "2.8",
+              "4.6",
+              "5.2",
+              "8",
+              "8.8",
+              "9.2",
+              "12.3"
+            ]
+          },
+          "serial": {
+            "title": "Serial number",
+            "description": "Only the panel with this USB serial number, to tell several apart. Empty: the first one found.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Serial number",
+                "es": "Número de serie",
+                "de": "Seriennummer",
+                "zh-Hans": "序列号",
+                "zh-Hant": "序號"
+              },
+              "help": {
+                "en": "Only the panel with this USB serial number, to tell several apart. Empty: the first one found.",
+                "es": "Solo la pantalla con este número de serie USB, para distinguir varias. Vacío: la primera que se encuentre.",
+                "de": "Nur das Display mit dieser USB-Seriennummer, um mehrere zu unterscheiden. Leer: das erste gefundene.",
+                "zh-Hans": "只使用具有此 USB 序列号的屏幕，用于区分多块屏幕。留空：使用找到的第一块。",
+                "zh-Hant": "只使用具有此 USB 序號的螢幕，用於區分多塊螢幕。留空：使用找到的第一塊。"
+              },
+              "advanced": true
+            },
+            "type": "string"
+          },
+          "brightness": {
+            "title": "Brightness",
+            "description": "The backlight, 0–100 %.",
+            "default": 80,
+            "x-ui": {
+              "label": {
+                "en": "Brightness",
+                "es": "Brillo",
+                "de": "Helligkeit",
+                "zh-Hans": "亮度",
+                "zh-Hant": "亮度"
+              },
+              "help": {
+                "en": "The backlight, 0–100 %.",
+                "es": "La retroiluminación, 0–100 %.",
+                "de": "Die Hintergrundbeleuchtung, 0–100 %.",
+                "zh-Hans": "背光亮度，0–100%。",
+                "zh-Hant": "背光亮度，0–100%。"
+              },
+              "unit": "%",
+              "slider": true
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "format": {
+            "title": "Picture format",
+            "description": "PNG: exact, bigger (a busy page over 1 MB goes as JPEG). JPEG: smaller and faster, but some panels have shown a band of artifacts with it.",
+            "default": "png",
+            "x-ui": {
+              "label": {
+                "en": "Picture format",
+                "es": "Formato de imagen",
+                "de": "Bildformat",
+                "zh-Hans": "图像格式",
+                "zh-Hant": "影像格式"
+              },
+              "help": {
+                "en": "PNG: exact, bigger (a busy page over 1 MB goes as JPEG). JPEG: smaller and faster, but some panels have shown a band of artifacts with it.",
+                "es": "PNG: exacta y más grande (una página muy cargada de más de 1 MB va como JPEG). JPEG: más pequeña y rápida, pero algunas pantallas han mostrado con ella una franja de artefactos.",
+                "de": "PNG: exakt, größer (eine volle Seite über 1 MB geht als JPEG). JPEG: kleiner und schneller, aber manche Displays zeigten damit einen Streifen mit Artefakten.",
+                "zh-Hans": "PNG：无损，文件较大（超过 1 MB 的复杂页面会改用 JPEG 发送）。JPEG：更小更快，但有些屏幕用它时出现过一条伪影带。",
+                "zh-Hant": "PNG：無損，檔案較大（超過 1 MB 的複雜頁面會改用 JPEG 傳送）。JPEG：更小更快，但有些螢幕用它時出現過一條雜訊帶。"
+              },
+              "labels": {
+                "png": "PNG",
+                "jpeg": "JPEG"
+              }
+            },
+            "type": "string",
+            "enum": [
+              "png",
+              "jpeg"
+            ]
+          },
+          "keepaliveMs": {
+            "title": "Keep-alive",
+            "description": "Sends the last picture again after this long without a new one, for panels that switch off when nothing comes. 0: never.",
+            "default": 20000,
+            "x-ui": {
+              "label": {
+                "en": "Keep-alive",
+                "es": "Mantener activa",
+                "de": "Wachhalten",
+                "zh-Hans": "保持唤醒",
+                "zh-Hant": "保持喚醒"
+              },
+              "help": {
+                "en": "Sends the last picture again after this long without a new one, for panels that switch off when nothing comes. 0: never.",
+                "es": "Vuelve a enviar la última imagen tras este tiempo sin una nueva, para las pantallas que se apagan cuando no reciben nada. 0: nunca.",
+                "de": "Sendet das letzte Bild erneut, wenn so lange kein neues kam, für Displays, die sich ohne Daten abschalten. 0: nie.",
+                "zh-Hans": "在这么长时间没有新画面后重新发送上一张画面，适用于收不到数据就会关闭的屏幕。0：从不。",
+                "zh-Hant": "在這麼長時間沒有新畫面後重新傳送上一張畫面，適用於收不到資料就會關閉的螢幕。0：從不。"
+              },
+              "advanced": true,
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 600000
+          },
+          "drainMs": {
+            "title": "Wait after each answer",
+            "description": "How long to read away what the panel sends after answering a command. Too short and some panels stall; longer caps the frame rate.",
+            "default": 10,
+            "x-ui": {
+              "label": {
+                "en": "Wait after each answer",
+                "es": "Espera tras cada respuesta",
+                "de": "Wartezeit nach jeder Antwort",
+                "zh-Hans": "每次应答后的等待",
+                "zh-Hant": "每次回應後的等待"
+              },
+              "help": {
+                "en": "How long to read away what the panel sends after answering a command. Too short and some panels stall; longer caps the frame rate.",
+                "es": "Cuánto tiempo se lee lo que la pantalla envía tras responder a una orden. Si es muy corto, algunas se atascan; más largo limita los fotogramas por segundo.",
+                "de": "Wie lange gelesen wird, was das Display nach einer Antwort noch sendet. Zu kurz und manche Displays bleiben hängen; länger begrenzt die Bildrate.",
+                "zh-Hans": "屏幕应答命令后，继续读取其后续数据的时长。太短会让某些屏幕卡住；太长会限制帧率。",
+                "zh-Hant": "螢幕回應命令後，繼續讀取其後續資料的時長。太短會讓某些螢幕卡住；太長會限制幀率。"
+              },
+              "advanced": true,
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "stopPlayback": {
+            "title": "Stop the panel’s own slideshow",
+            "description": "When connecting, stops pictures or videos the panel plays from its own storage, as the vendor’s app does.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Stop the panel’s own slideshow",
+                "es": "Detener la presentación propia de la pantalla",
+                "de": "Eigene Diashow des Displays anhalten",
+                "zh-Hans": "停止屏幕自带的播放",
+                "zh-Hant": "停止螢幕內建的播放"
+              },
+              "help": {
+                "en": "When connecting, stops pictures or videos the panel plays from its own storage, as the vendor’s app does.",
+                "es": "Al conectar, detiene las imágenes o vídeos que la pantalla reproduce desde su propia memoria, como hace la aplicación del fabricante.",
+                "de": "Beim Verbinden werden Bilder oder Videos angehalten, die das Display aus seinem eigenen Speicher abspielt, wie es die App des Herstellers tut.",
+                "zh-Hans": "连接时停止屏幕从自身存储播放的图片或视频，与厂商应用的做法相同。",
+                "zh-Hant": "連線時停止螢幕從自身儲存空間播放的圖片或影片，與廠商應用程式的做法相同。"
+              },
+              "advanced": true
+            },
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "type": "turing/rev-a",
+      "name": {
+        "en": "Turing 3.5″ / UsbMonitor (revision A)",
+        "es": "Turing 3.5″ / UsbMonitor (revisión A)",
+        "de": "Turing 3.5″ / UsbMonitor (Revision A)",
+        "zh-Hans": "Turing 3.5″ / UsbMonitor（A 版）",
+        "zh-Hant": "Turing 3.5″ / UsbMonitor（A 版）"
+      },
+      "description": {
+        "en": "The original Turing Smart Screen 3.5″ and its UsbMonitor look-alikes (3.5″, 5″, 7″): a serial port with USB id 1a86:5722. Only what changes is sent. Revision B has the same id: a serial number USB35INCHIPS says it is this one; with another, try this kind first.",
+        "es": "La Turing Smart Screen 3.5″ original y sus parecidas UsbMonitor (3,5″, 5″, 7″): un puerto serie con id USB 1a86:5722. Solo se envía lo que cambia. La revisión B tiene el mismo id: un número de serie USB35INCHIPS dice que es esta; con otro, prueba primero este tipo.",
+        "de": "Das originale Turing Smart Screen 3.5″ und seine UsbMonitor-Nachbauten (3,5″, 5″, 7″): ein serieller Anschluss mit USB-ID 1a86:5722. Nur Änderungen werden gesendet. Revision B hat dieselbe ID: die Seriennummer USB35INCHIPS zeigt, dass es diese ist; bei einer anderen zuerst diese Art probieren.",
+        "zh-Hans": "原版 Turing Smart Screen 3.5″ 及其 UsbMonitor 仿制品（3.5″、5″、7″）：USB ID 为 1a86:5722 的串口。只发送变化的部分。B 版使用相同的 ID：序列号 USB35INCHIPS 表示是这一款；若是其他序列号，先试这一类。",
+        "zh-Hant": "原版 Turing Smart Screen 3.5″ 及其 UsbMonitor 仿製品（3.5″、5″、7″）：USB ID 為 1a86:5722 的序列埠。只傳送變化的部分。B 版使用相同的 ID：序號 USB35INCHIPS 表示是這一款；若是其他序號，先試這一類。"
+      },
+      "icon": "monitor",
+      "color": {
+        "kind": "rgb"
+      },
+      "options": {
+        "default": {
+          "model": "auto",
+          "port": "",
+          "serial": "",
+          "brightness": 50
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "model": {
+            "title": "Model",
+            "description": "Which size. Automatic: the one the panel says (the genuine Turing 3.5″ says nothing, and is taken as 3.5″).",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Model",
+                "es": "Modelo",
+                "de": "Modell",
+                "zh-Hans": "型号",
+                "zh-Hant": "型號"
+              },
+              "help": {
+                "en": "Which size. Automatic: the one the panel says (the genuine Turing 3.5″ says nothing, and is taken as 3.5″).",
+                "es": "Qué tamaño. Automático: el que diga la pantalla (la Turing 3.5″ original no dice nada y se toma como 3,5″).",
+                "de": "Welche Größe. Automatisch: die, die das Display meldet (das originale Turing 3.5″ meldet nichts und gilt als 3,5″).",
+                "zh-Hans": "哪种尺寸。自动：按屏幕报告的尺寸（原装 Turing 3.5″ 不报告，按 3.5″ 处理）。",
+                "zh-Hant": "哪種尺寸。自動：依螢幕回報的尺寸（原裝 Turing 3.5″ 不回報，按 3.5″ 處理）。"
+              },
+              "labels": {
+                "5": "5″ (480×800)",
+                "7": "7″ (600×1024)",
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hans": "自动",
+                  "zh-Hant": "自動"
+                },
+                "3.5": "3.5″ (320×480)"
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "3.5",
+              "5",
+              "7"
+            ]
+          },
+          "port": {
+            "title": "Port",
+            "description": "The serial port: ttyACM0, a name under serial/by-id, COM3. Empty: the first panel of this kind found. It must have this kind’s USB id: nothing is sent to other devices.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Port",
+                "es": "Puerto",
+                "de": "Anschluss",
+                "zh-Hans": "端口",
+                "zh-Hant": "連接埠"
+              },
+              "help": {
+                "en": "The serial port: ttyACM0, a name under serial/by-id, COM3. Empty: the first panel of this kind found. It must have this kind’s USB id: nothing is sent to other devices.",
+                "es": "El puerto serie: ttyACM0, un nombre de serial/by-id, COM3. Vacío: la primera pantalla de este tipo que se encuentre. Debe tener el id USB de este tipo: a otros dispositivos no se les envía nada.",
+                "de": "Der serielle Anschluss: ttyACM0, ein Name unter serial/by-id, COM3. Leer: das erste gefundene Display dieser Art. Er muss die USB-ID dieser Art haben: an andere Geräte wird nichts gesendet.",
+                "zh-Hans": "串口：ttyACM0、serial/by-id 下的名称或 COM3。留空：使用找到的第一块此类屏幕。它必须具有此类屏幕的 USB ID：不会向其他设备发送任何数据。",
+                "zh-Hant": "序列埠：ttyACM0、serial/by-id 下的名稱或 COM3。留空：使用找到的第一塊此類螢幕。它必須具有此類螢幕的 USB ID：不會向其他裝置傳送任何資料。"
+              },
+              "placeholder": "/dev/ttyACM0",
+              "format": "path"
+            },
+            "x-risk": "path",
+            "type": "string"
+          },
+          "serial": {
+            "title": "Serial number",
+            "description": "Only the panel with this USB serial number, to tell several apart. Empty: the first one found.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Serial number",
+                "es": "Número de serie",
+                "de": "Seriennummer",
+                "zh-Hans": "序列号",
+                "zh-Hant": "序號"
+              },
+              "help": {
+                "en": "Only the panel with this USB serial number, to tell several apart. Empty: the first one found.",
+                "es": "Solo la pantalla con este número de serie USB, para distinguir varias. Vacío: la primera que se encuentre.",
+                "de": "Nur das Display mit dieser USB-Seriennummer, um mehrere zu unterscheiden. Leer: das erste gefundene.",
+                "zh-Hans": "只使用具有此 USB 序列号的屏幕，用于区分多块屏幕。留空：使用找到的第一块。",
+                "zh-Hant": "只使用具有此 USB 序號的螢幕，用於區分多塊螢幕。留空：使用找到的第一塊。"
+              },
+              "advanced": true
+            },
+            "type": "string"
+          },
+          "brightness": {
+            "title": "Brightness",
+            "description": "The backlight, 0–100 %. Above 50 % the genuine Turing 3.5″ gets hot.",
+            "default": 50,
+            "x-ui": {
+              "label": {
+                "en": "Brightness",
+                "es": "Brillo",
+                "de": "Helligkeit",
+                "zh-Hans": "亮度",
+                "zh-Hant": "亮度"
+              },
+              "help": {
+                "en": "The backlight, 0–100 %. Above 50 % the genuine Turing 3.5″ gets hot.",
+                "es": "La retroiluminación, 0–100 %. Por encima del 50 % la Turing 3.5″ original se calienta.",
+                "de": "Die Hintergrundbeleuchtung, 0–100 %. Über 50 % wird das originale Turing 3.5″ heiß.",
+                "zh-Hans": "背光亮度，0–100%。超过 50% 时原装 Turing 3.5″ 会发烫。",
+                "zh-Hant": "背光亮度，0–100%。超過 50% 時原裝 Turing 3.5″ 會發燙。"
+              },
+              "unit": "%",
+              "slider": true
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      }
+    },
+    {
+      "type": "turing/rev-b",
+      "name": {
+        "en": "XuanFang 3.5″ (revision B)",
+        "es": "XuanFang 3.5″ (revisión B)",
+        "de": "XuanFang 3.5″ (Revision B)",
+        "zh-Hans": "XuanFang 3.5″（B 版）",
+        "zh-Hant": "XuanFang 3.5″（B 版）"
+      },
+      "description": {
+        "en": "The XuanFang 3.5″, revision B and “flagship” (with a lit backplate): a serial port with USB id 1a86:5722 and serial number 2017-2-25. Only what changes is sent.",
+        "es": "La XuanFang 3.5″, revisión B y «flagship» (con la trasera iluminada): un puerto serie con id USB 1a86:5722 y número de serie 2017-2-25. Solo se envía lo que cambia.",
+        "de": "Das XuanFang 3.5″, Revision B und „Flagship“ (mit beleuchteter Rückseite): ein serieller Anschluss mit USB-ID 1a86:5722 und Seriennummer 2017-2-25. Nur Änderungen werden gesendet.",
+        "zh-Hans": "XuanFang 3.5″，B 版和“旗舰”款（背板带灯）：USB ID 为 1a86:5722、序列号为 2017-2-25 的串口。只发送变化的部分。",
+        "zh-Hant": "XuanFang 3.5″，B 版和「旗艦」款（背板帶燈）：USB ID 為 1a86:5722、序號為 2017-2-25 的序列埠。只傳送變化的部分。"
+      },
+      "icon": "monitor",
+      "color": {
+        "kind": "rgb"
+      },
+      "options": {
+        "default": {
+          "port": "",
+          "serial": "",
+          "brightness": 80,
+          "ledColor": ""
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "port": {
+            "title": "Port",
+            "description": "The serial port: ttyACM0, a name under serial/by-id, COM3. Empty: the first panel of this kind found. It must have this kind’s USB id: nothing is sent to other devices.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Port",
+                "es": "Puerto",
+                "de": "Anschluss",
+                "zh-Hans": "端口",
+                "zh-Hant": "連接埠"
+              },
+              "help": {
+                "en": "The serial port: ttyACM0, a name under serial/by-id, COM3. Empty: the first panel of this kind found. It must have this kind’s USB id: nothing is sent to other devices.",
+                "es": "El puerto serie: ttyACM0, un nombre de serial/by-id, COM3. Vacío: la primera pantalla de este tipo que se encuentre. Debe tener el id USB de este tipo: a otros dispositivos no se les envía nada.",
+                "de": "Der serielle Anschluss: ttyACM0, ein Name unter serial/by-id, COM3. Leer: das erste gefundene Display dieser Art. Er muss die USB-ID dieser Art haben: an andere Geräte wird nichts gesendet.",
+                "zh-Hans": "串口：ttyACM0、serial/by-id 下的名称或 COM3。留空：使用找到的第一块此类屏幕。它必须具有此类屏幕的 USB ID：不会向其他设备发送任何数据。",
+                "zh-Hant": "序列埠：ttyACM0、serial/by-id 下的名稱或 COM3。留空：使用找到的第一塊此類螢幕。它必須具有此類螢幕的 USB ID：不會向其他裝置傳送任何資料。"
+              },
+              "placeholder": "/dev/ttyACM0",
+              "format": "path"
+            },
+            "x-risk": "path",
+            "type": "string"
+          },
+          "serial": {
+            "title": "Serial number",
+            "description": "Only the panel with this USB serial number, to tell several apart. Empty: the first one found.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Serial number",
+                "es": "Número de serie",
+                "de": "Seriennummer",
+                "zh-Hans": "序列号",
+                "zh-Hant": "序號"
+              },
+              "help": {
+                "en": "Only the panel with this USB serial number, to tell several apart. Empty: the first one found.",
+                "es": "Solo la pantalla con este número de serie USB, para distinguir varias. Vacío: la primera que se encuentre.",
+                "de": "Nur das Display mit dieser USB-Seriennummer, um mehrere zu unterscheiden. Leer: das erste gefundene.",
+                "zh-Hans": "只使用具有此 USB 序列号的屏幕，用于区分多块屏幕。留空：使用找到的第一块。",
+                "zh-Hant": "只使用具有此 USB 序號的螢幕，用於區分多塊螢幕。留空：使用找到的第一塊。"
+              },
+              "advanced": true
+            },
+            "type": "string"
+          },
+          "brightness": {
+            "title": "Brightness",
+            "description": "The backlight, 0–100 %. Some units only turn it on or off: any value above 0 is full.",
+            "default": 80,
+            "x-ui": {
+              "label": {
+                "en": "Brightness",
+                "es": "Brillo",
+                "de": "Helligkeit",
+                "zh-Hans": "亮度",
+                "zh-Hant": "亮度"
+              },
+              "help": {
+                "en": "The backlight, 0–100 %. Some units only turn it on or off: any value above 0 is full.",
+                "es": "La retroiluminación, 0–100 %. Algunas unidades solo la encienden o apagan: cualquier valor por encima de 0 es el máximo.",
+                "de": "Die Hintergrundbeleuchtung, 0–100 %. Manche Geräte schalten sie nur ein oder aus: jeder Wert über 0 ist volle Helligkeit.",
+                "zh-Hans": "背光亮度，0–100%。部分设备只能开或关：大于 0 的值都按最亮处理。",
+                "zh-Hant": "背光亮度，0–100%。部分裝置只能開或關：大於 0 的值都按最亮處理。"
+              },
+              "unit": "%",
+              "slider": true
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "ledColor": {
+            "title": "Backplate light",
+            "description": "The colour of the backplate LEDs of the “flagship” model, as #rrggbb. Empty: left as they are.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Backplate light",
+                "es": "Luz de la trasera",
+                "de": "Rückseitenbeleuchtung",
+                "zh-Hans": "背板灯光",
+                "zh-Hant": "背板燈光"
+              },
+              "help": {
+                "en": "The colour of the backplate LEDs of the “flagship” model, as #rrggbb. Empty: left as they are.",
+                "es": "El color de los LED de la trasera del modelo «flagship», como #rrggbb. Vacío: se dejan como están.",
+                "de": "Die Farbe der LEDs auf der Rückseite des „Flagship“-Modells, als #rrggbb. Leer: bleiben, wie sie sind.",
+                "zh-Hans": "“旗舰”款背板 LED 的颜色，格式为 #rrggbb。留空：保持不变。",
+                "zh-Hant": "「旗艦」款背板 LED 的顏色，格式為 #rrggbb。留空：保持不變。"
+              },
+              "placeholder": "#ff8000"
+            },
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "type": "turing/weact",
+      "name": {
+        "en": "WeAct Display FS",
+        "es": "WeAct Display FS",
+        "de": "WeAct Display FS",
+        "zh-Hans": "WeAct Display FS",
+        "zh-Hant": "WeAct Display FS"
+      },
+      "description": {
+        "en": "WeAct Studio’s Display FS V1, 3.5″ and 0.96″: a serial port with USB id 1a86:fe0c. Only what changes is sent.",
+        "es": "La Display FS V1 de WeAct Studio, de 3,5″ y 0,96″: un puerto serie con id USB 1a86:fe0c. Solo se envía lo que cambia.",
+        "de": "Das Display FS V1 von WeAct Studio, 3,5″ und 0,96″: ein serieller Anschluss mit USB-ID 1a86:fe0c. Nur Änderungen werden gesendet.",
+        "zh-Hans": "WeAct Studio 的 Display FS V1，3.5″ 和 0.96″：USB ID 为 1a86:fe0c 的串口。只发送变化的部分。",
+        "zh-Hant": "WeAct Studio 的 Display FS V1，3.5″ 和 0.96″：USB ID 為 1a86:fe0c 的序列埠。只傳送變化的部分。"
+      },
+      "icon": "monitor",
+      "color": {
+        "kind": "rgb"
+      },
+      "options": {
+        "default": {
+          "model": "auto",
+          "port": "",
+          "serial": "",
+          "brightness": 80,
+          "pixelFormat": "auto"
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "model": {
+            "title": "Model",
+            "description": "Which one. Automatic: by its serial number (AB… the 3.5″, AD… the 0.96″).",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Model",
+                "es": "Modelo",
+                "de": "Modell",
+                "zh-Hans": "型号",
+                "zh-Hant": "型號"
+              },
+              "help": {
+                "en": "Which one. Automatic: by its serial number (AB… the 3.5″, AD… the 0.96″).",
+                "es": "Cuál. Automático: por su número de serie (AB… la 3,5″, AD… la 0,96″).",
+                "de": "Welches. Automatisch: nach der Seriennummer (AB… das 3,5″, AD… das 0,96″).",
+                "zh-Hans": "哪一款。自动：按序列号判断（AB… 为 3.5″，AD… 为 0.96″）。",
+                "zh-Hant": "哪一款。自動：依序號判斷（AB… 為 3.5″，AD… 為 0.96″）。"
+              },
+              "labels": {
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hans": "自动",
+                  "zh-Hant": "自動"
+                },
+                "3.5": "3.5″ (320×480)",
+                "0.96": "0.96″ (80×160)"
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "3.5",
+              "0.96"
+            ]
+          },
+          "port": {
+            "title": "Port",
+            "description": "The serial port: ttyACM0, a name under serial/by-id, COM3. Empty: the first panel of this kind found. It must have this kind’s USB id: nothing is sent to other devices.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Port",
+                "es": "Puerto",
+                "de": "Anschluss",
+                "zh-Hans": "端口",
+                "zh-Hant": "連接埠"
+              },
+              "help": {
+                "en": "The serial port: ttyACM0, a name under serial/by-id, COM3. Empty: the first panel of this kind found. It must have this kind’s USB id: nothing is sent to other devices.",
+                "es": "El puerto serie: ttyACM0, un nombre de serial/by-id, COM3. Vacío: la primera pantalla de este tipo que se encuentre. Debe tener el id USB de este tipo: a otros dispositivos no se les envía nada.",
+                "de": "Der serielle Anschluss: ttyACM0, ein Name unter serial/by-id, COM3. Leer: das erste gefundene Display dieser Art. Er muss die USB-ID dieser Art haben: an andere Geräte wird nichts gesendet.",
+                "zh-Hans": "串口：ttyACM0、serial/by-id 下的名称或 COM3。留空：使用找到的第一块此类屏幕。它必须具有此类屏幕的 USB ID：不会向其他设备发送任何数据。",
+                "zh-Hant": "序列埠：ttyACM0、serial/by-id 下的名稱或 COM3。留空：使用找到的第一塊此類螢幕。它必須具有此類螢幕的 USB ID：不會向其他裝置傳送任何資料。"
+              },
+              "placeholder": "/dev/ttyACM0",
+              "format": "path"
+            },
+            "x-risk": "path",
+            "type": "string"
+          },
+          "serial": {
+            "title": "Serial number",
+            "description": "Only the panel with this USB serial number, to tell several apart. Empty: the first one found.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Serial number",
+                "es": "Número de serie",
+                "de": "Seriennummer",
+                "zh-Hans": "序列号",
+                "zh-Hant": "序號"
+              },
+              "help": {
+                "en": "Only the panel with this USB serial number, to tell several apart. Empty: the first one found.",
+                "es": "Solo la pantalla con este número de serie USB, para distinguir varias. Vacío: la primera que se encuentre.",
+                "de": "Nur das Display mit dieser USB-Seriennummer, um mehrere zu unterscheiden. Leer: das erste gefundene.",
+                "zh-Hans": "只使用具有此 USB 序列号的屏幕，用于区分多块屏幕。留空：使用找到的第一块。",
+                "zh-Hant": "只使用具有此 USB 序號的螢幕，用於區分多塊螢幕。留空：使用找到的第一塊。"
+              },
+              "advanced": true
+            },
+            "type": "string"
+          },
+          "brightness": {
+            "title": "Brightness",
+            "description": "The backlight, 0–100 %.",
+            "default": 80,
+            "x-ui": {
+              "label": {
+                "en": "Brightness",
+                "es": "Brillo",
+                "de": "Helligkeit",
+                "zh-Hans": "亮度",
+                "zh-Hant": "亮度"
+              },
+              "help": {
+                "en": "The backlight, 0–100 %.",
+                "es": "La retroiluminación, 0–100 %.",
+                "de": "Die Hintergrundbeleuchtung, 0–100 %.",
+                "zh-Hans": "背光亮度，0–100%。",
+                "zh-Hant": "背光亮度，0–100%。"
+              },
+              "unit": "%",
+              "slider": true
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "pixelFormat": {
+            "title": "Pixel format",
+            "description": "How colours are packed. Automatic: RGB565, as the vendor’s app sends them. If colours look wrong on a 0.96″, try BRG565.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Pixel format",
+                "es": "Formato de píxel",
+                "de": "Pixelformat",
+                "zh-Hans": "像素格式",
+                "zh-Hant": "像素格式"
+              },
+              "help": {
+                "en": "How colours are packed. Automatic: RGB565, as the vendor’s app sends them. If colours look wrong on a 0.96″, try BRG565.",
+                "es": "Cómo se empaquetan los colores. Automático: RGB565, como los envía la aplicación del fabricante. Si en una 0,96″ los colores salen mal, prueba BRG565.",
+                "de": "Wie die Farben gepackt werden. Automatisch: RGB565, wie die App des Herstellers sie sendet. Sehen die Farben auf einem 0,96″ falsch aus, BRG565 probieren.",
+                "zh-Hans": "颜色的打包方式。自动：RGB565，与厂商应用发送的一致。如果 0.96″ 上颜色不对，试试 BRG565。",
+                "zh-Hant": "顏色的打包方式。自動：RGB565，與廠商應用程式傳送的一致。如果 0.96″ 上顏色不對，試試 BRG565。"
+              },
+              "advanced": true,
+              "labels": {
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hans": "自动",
+                  "zh-Hant": "自動"
+                },
+                "rgb565le": "RGB565",
+                "brg565be": "BRG565"
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "rgb565le",
+              "brg565be"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "templates": [],
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-turing/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-turing#readme"
+  }
+}

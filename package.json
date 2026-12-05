@@ -1,0 +1,89 @@
+{
+  "name": "kiosko-plugin-turing",
+  "version": "0.1.0",
+  "description": "Turing Smart Screen and look-alike USB LCD panels as Kiosko screens: the Turing USB generation (TURZX 2.8\" round, 4.6\", 5.2\", 8\", 8.8\", 9.2\", 12.3\") over libusb, and the serial ones: Turing 3.5\" and UsbMonitor clones (revision A), XuanFang 3.5\" (revision B) and WeAct Studio Display FS V1 (3.5\" and 0.96\"), with partial updates. A clean-room implementation written from a protocol description.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Loksly <info@kioskolcd.dev> (https://kioskolcd.dev)",
+  "keywords": [
+    "kiosko",
+    "kiosko-plugin",
+    "lcd",
+    "screen",
+    "device",
+    "turing-smart-screen",
+    "turzx",
+    "usbmonitor",
+    "xuanfang",
+    "weact",
+    "display-fs",
+    "usb",
+    "serial"
+  ],
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-turing#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kiosko-lcd/kiosko-plugin-turing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kiosko-lcd/kiosko-plugin-turing/issues"
+  },
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "kiosko": {
+    "plugin": "./dist/index.js",
+    "id": "turing",
+    "sdk": "^0.2.17",
+    "requires": [
+      "devices"
+    ],
+    "languages": [
+      "en",
+      "es",
+      "de",
+      "zh-Hant",
+      "zh-Hans"
+    ],
+    "manifest": "./kiosko-manifest.json"
+  },
+  "os": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "files": [
+    "dist",
+    "kiosko-manifest.json",
+    "README.md",
+    "NOTICE",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --conditions=source --test \"src/**/*.test.ts\"",
+    "check": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@kiosko/sdk": "^0.2.17"
+  },
+  "optionalDependencies": {
+    "serialport": "^12.0.0",
+    "usb": "^2.15.0"
+  },
+  "devDependencies": {
+    "@kiosko/core": "^0.2.28",
+    "@kiosko/sdk": "^0.2.28",
+    "@napi-rs/canvas": "^1.0.10",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3"
+  }
+}

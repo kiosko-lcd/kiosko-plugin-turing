@@ -1,0 +1,44 @@
+kiosko-plugin-turing
+Copyright (c) 2026 Loksly. MIT licence (see LICENSE).
+
+A clean-room implementation
+---------------------------
+This plugin was written from a description of the panels' protocols: a
+separate document, written by someone else from public sources, that states
+facts (USB ids, serial numbers, command numbers and byte layouts, the order
+of commands, delays, limits and known quirks) and no code. While writing it,
+its author did not read, run, fetch or open any implementation of these
+protocols, of any licence. No code, comments, identifiers or text of any of
+the sources below are in it.
+
+The description's sources, credited here for the facts only:
+
+- mathoudebine/turing-smart-screen-python (GPL-3.0-or-later): its source code
+  was read by the description's author alone, to take facts from it; its
+  wiki, README, and the issues and pull requests of its tracker.
+- WeAct Studio's "WeAct Studio Display Communication protocol", versions 1.0
+  and 1.1, published in the weact-studio-system-monitor project on
+  SourceForge, and the README of WeActStudio.SystemMonitor.
+- phstudy/turing-smart-screen-cli (MIT).
+- tanakamasayuki/EspUsbHost, its EspUsbHostDisplayTuring example (MIT):
+  README and header comments.
+- CheshirCa/WeAct35 (MIT): README and hardware notes.
+- colmarius/display-fs (MIT).
+- The AIDA64 forum thread on Turing / TURZX device support.
+- Articles of CNX Software and Tom's Hardware on these products.
+
+The values the panels themselves expect or send (command numbers, the fixed
+DES key and the strings they answer with, USB serial numbers) are part of how
+they work, not anyone's expression.
+
+DES
+---
+src/des.ts is DES as FIPS PUB 46-3 (Data Encryption Standard) specifies it,
+with the CBC mode of FIPS PUB 81, written from those standards. It is checked
+against the known-answer values of NIST SP 800-17 and the CBC example of
+FIPS PUB 81.
+
+Names
+-----
+Turing, TURZX, XuanFang, WeAct Studio and AIDA64 are the names of their
+owners. This plugin is not made, endorsed or supported by any of them.
